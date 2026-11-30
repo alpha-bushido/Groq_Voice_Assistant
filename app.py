@@ -79,16 +79,15 @@ speak_js = """
 
 # Gradio Interface
 with gr.Blocks() as demo:
-    send = gr.Button("Send Typed Question")
-    send.click(fn=ask_groq, inputs=question, outputs=answer)
-
     gr.Markdown("# AI Voice Assistant with Groq")
 
     question = gr.Textbox(label="Recognised Text", lines=3, interactive=True)
-
     answer = gr.Textbox(label="Groq AI Response", lines=5)
 
     speak = gr.Button("🎤 Start Speaking", variant="primary")
+
+    send = gr.Button("Send Typed Question")
+    send.click(fn=ask_groq, inputs=question, outputs=answer)
 
     replay = gr.Button("🔊 Replay Answer")
 
